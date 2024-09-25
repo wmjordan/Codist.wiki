@@ -38,7 +38,7 @@ The following is a sample of `Codist.ct.json`.
 ````json
 [
 	{
-		"filePattern": "\\.md$",
+		"file": "\\.md$",
 		"items": [
 			{ "match": "\\[(.+?)\\]", "tag": "Bold" },
 			{ "match": "#([^#]+?)#", "groupTags": [ "Underline" ] }
@@ -47,12 +47,23 @@ The following is a sample of `Codist.ct.json`.
 ]
 ````
 
-The `filePattern` field defines a Regular Expression which matches code file names. For instance, the above sample matches file names end with `.md`.
-`items` defines a series of items of tagger rules for those files having their file names matches the `filePattern`.
+The `file` field defines a Regular Expression which matches code file names. For instance, the above sample matches file names that end with `.md`.
+
+`items` defines a series of items of tagger rules for those files having their file names matches the `file` pattern.
+
 `match` defines a Regular Expression which is used to match code text.
 
 When the `match` expression is matched, the corresponding segment of text will be assigned with a classification type named after the `tag` field. For instance, a piece of code having "`xxx[abc]xxx`" will match the first rule in the sample configuration file and "[abc]" will be highlighted with the syntax style of "Bold", the classification type defined in the aforementioned `ClassificationTypes.json`.
+
 `groupTags` are used for Regular Expressions that have capture groups. For instance, a piece of code having "`xxx#abc#xxx`" will match the second rule and the first group "abc" (without the `#` around them) will be highlighted with the syntax style of "Underline".
+
+The `file` expression is case-insensitive.
+
+By default, the `match` expression is case-sensitive. To make it case-insensitive, add a `"ignoreCase": true` field to the corresponding item.
+
+If the `Codist.ct.json` file is already in place, saving the file will apply the changes to opened documents. You need to make some modifications to the document or scroll the code window to refresh the changes.
+
+If the `Codist.ct.json` file was not in place when you open a code file, the custom syntax highlight will not be initialized for that code file, you need to reopen the code file after saving the `Codist.ct.json` file.
 
 ---
 
