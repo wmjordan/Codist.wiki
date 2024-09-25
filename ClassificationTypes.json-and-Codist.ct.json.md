@@ -47,7 +47,10 @@ The following is a sample of `Codist.ct.json`.
 ]
 ````
 
-The `filePattern` defines a Regular Expression which matches code file names. For instance, the above sample matches file names end with `.md`.
+**NOTE**:
+Be careful about character escaping in JSON file. You need to **double the `\` (that is `\\`), to get a single `\`** in the Regular Expression. If you forget this, the configuration file will not be loaded.
+
+The `filePattern` field defines a Regular Expression which matches code file names. For instance, the above sample matches file names end with `.md`.
 `items` defines a series of items of tagger rules for those files having their file names matches the `filePattern`.
 `match` defines a Regular Expression which is used to match code text.
 
