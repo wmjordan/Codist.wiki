@@ -60,7 +60,7 @@ When the `match` expression is matched, the corresponding segment of text will b
 
 `groupTags` are used for Regular Expressions that have capture groups. For instance, a piece of code having "`xxx#abc#xxx`" will match the second rule and the first group "abc" (without the `#` around them) will be highlighted with the syntax style of "Underline".
 
-The `file` expression is case-insensitive.
+The `file` expression is case-insensitive. If there is no `file` field in a rule set, the `items` will be applied to all files.
 
 By default, the `match` expression is case-sensitive. To make it case-insensitive, add a `"ignoreCase": true` field to the corresponding item.
 
