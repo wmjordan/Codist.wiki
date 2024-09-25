@@ -73,4 +73,6 @@ If the `Codist.ct.json` file was not in place when you open a code file, the cus
 **NOTE**:
 Be careful about character escaping in JSON file. You need to **double the `\` (that is `\\`), to get a single `\`** in the Regular Expression. If you forget this, the configuration file will not be loaded.
 
+The highlighter checks the patterns line by line. Thus multi-line expression is not supported. All Regular Expressions are evaluated to each single line in the code. The end of line characters are stripped. Use `$` to denote the end of a line.
+
 ---
