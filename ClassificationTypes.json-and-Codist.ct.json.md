@@ -16,6 +16,7 @@ The following is a sample of `ClassificationTypes.json`.
 {
 	"items": [
 		{ "name": "Yellow", "background": "#FFCC00", "foreground": "#0000CC" },
+		{ "name": "Large", "fontSize": 25 },
 		{ "name": "Bold", "bold": true },
 		{ "name": "Italic", "italic": true },
 		{ "name": "Underline", "underline": true },
