@@ -28,6 +28,9 @@ The following is a sample of `ClassificationTypes.json`.
 ````
 After that file is placed into the folder, restart Visual Studio and you will see them listed in the Customize Codist Syntax Highlight window.
 
+![image](https://github.com/user-attachments/assets/fad0cd40-ac20-4bda-8e22-9de5961a57ce)
+
+
 ## Codist.ct.json
 
 `Codist.ct.json` an optional configuration file, which allows you to use Regular Expression or simple string to highlight your code.
