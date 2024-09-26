@@ -1,10 +1,17 @@
 ## Syntax Highlighting Basics
 
-A classification type is used in Visual Studio to denote a syntax highlight element.
+A _classification type_ is used in Visual Studio to denote a syntax highlight element. Each classification type can be associated with their own highlight styles (foreground color, bold style, etc.).
 
-Various syntax highlight styles have their own classification types. When syntax highlight is working, a tagger will parse the document and assign various classification types to text spans. Visual Studio check those classification types and associate those spans with syntax highlight styles.
+When syntax highlight begins, _tagger_s will be created to mark segments of the code with various classification types, for instance, the first 5 characters in the code have a classification type named "keyword". So, Visual Studio highlights the first 5 characters with the style corresponding to "keyword".
 
-It is of little use for your to define your own classification types without a tagger which tags document spans with classification types. However, from Codist 8.0 on, it is possible to define custom tagger with various Regular Expressions and corresponding classification types. Thus, you can define your own classification types and custom taggers to have your code documents highlighted as you like.
+Therefore, classification types are typically used by code taggers. It is of little use for you to define your own classification types without a tagger that you can control. So, comes the _Custom Tagger_ from Codist 8.0.
+
+The _Custom Tagger_ takes a series of rules and matches them against each line of your code.
+A rule has a regular expression and corresponding classification types. When a piece of your code matches a regular expression, the corresponding classification type will be used to highlight that piece of code.
+
+You may want to set up your own classification type for specific purpose, not only using those already defined in Visual Studio.
+
+So, the `ClassificationTypes.json` file lets you define your own classification types. And various of `Codist.ct.json` files let you define your rules on various code files in different places.
 
 ## ClassificationTypes.json
 
@@ -35,7 +42,7 @@ After that file being placed into the folder, restart Visual Studio and you will
 
 ## Codist.ct.json
 
-`Codist.ct.json` an optional configuration file, which allows you to use Regular Expression or simple string to highlight your code.
+`Codist.ct.json` an optional configuration file, which allows you to use regular expressions or simple strings to highlight your code.
 To make it work, place a `Codist.ct.json` file into the folder where your code files reside.
 
 The following is a sample of `Codist.ct.json`.
