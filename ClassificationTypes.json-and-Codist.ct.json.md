@@ -1,6 +1,4 @@
-## ClassificationTypes.json
-
-`ClassificationTypes.json` is an optional configuration file, which allows you to add extra classification types to Visual Studio.
+## Syntax Highlighting Basics
 
 A classification type is used in Visual Studio to denote a syntax highlight element.
 
@@ -8,7 +6,11 @@ Various syntax highlight styles have their own classification types. When syntax
 
 It is of little use for your to define your own classification types without a tagger which tags document spans with classification types. However, from Codist 8.0 on, it is possible to define custom tagger with various Regular Expressions and corresponding classification types. Thus, you can define your own classification types and custom taggers to have your code documents highlighted as you like.
 
-To define your own classification types, place a file named `ClassificationTypes.json` into the configuration folder of Codist. The configuration folder could be opened via the "Open Config Folder" button in the Options page.
+## ClassificationTypes.json
+
+`ClassificationTypes.json` is an optional configuration file, which allows you to add extra classification types to Visual Studio.
+
+To define your own classification types, place a file named `ClassificationTypes.json` into the configuration folder of Codist. The configuration folder could be opened via the "Open Config Folder" button in the **Options** page.
 
 The following is a sample of `ClassificationTypes.json`.
 
@@ -26,7 +28,7 @@ The following is a sample of `ClassificationTypes.json`.
 	]
 }
 ````
-After that file is placed into the folder, restart Visual Studio and you will see them listed in the Customize Codist Syntax Highlight window.
+After that file being placed into the folder, restart Visual Studio and you will see them listed in the **Customize Codist Syntax Highlight** window.
 
 ![image](https://github.com/user-attachments/assets/fad0cd40-ac20-4bda-8e22-9de5961a57ce)
 
@@ -34,7 +36,7 @@ After that file is placed into the folder, restart Visual Studio and you will se
 ## Codist.ct.json
 
 `Codist.ct.json` an optional configuration file, which allows you to use Regular Expression or simple string to highlight your code.
-To make it work, first you must enable Codist's Advanced Syntax Highlight feature, then place a `Codist.ct.json` file into the folder of your code files.
+To make it work, place a `Codist.ct.json` file into the folder where your code files reside.
 
 The following is a sample of `Codist.ct.json`.
 
