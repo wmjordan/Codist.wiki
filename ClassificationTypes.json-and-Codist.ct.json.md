@@ -25,19 +25,25 @@ The following is a sample of `ClassificationTypes.json`.
 {
 	"items": [
 		{ "name": "Yellow", "background": "#FFCC00", "foreground": "#0000CC" },
+		{ "name": "Quotation", "foreground": "#8EADFF" },
 		{ "name": "Large", "fontSize": 25 },
+		{ "name": "Small", "fontSize": 8 },
 		{ "name": "Bold", "bold": true },
 		{ "name": "Italic", "italic": true },
 		{ "name": "Underline", "underline": true },
-		{ "name": "Bold Italic", "bold": true, "italic": true },
-		{ "name": "Bold Underline", "underline": true, "bold": true },
-		{ "name": "Italic Underline", "underline": true, "italic": true }
+		{ "name": "Bold Italic", "baseOn": "Bold, Italic" },
+		{ "name": "Bold Underline", "baseOn": "Bold, Underline" },
+		{ "name": "Italic Underline", "baseOn": "Italic, Underline" },
+		{ "name": "Error", "foreground": "#F89494" },
+		{ "name": "Fatal Error", "foreground": "#330000", "background": "#FFFFCC" },
+		{ "name": "Warning", "foreground": "#EF9F00" },
+		{ "name": "Information", "foreground": "#009FEF" }
 	]
 }
 ````
-After that file being placed into the folder, restart Visual Studio and you will see them listed in the **Customize Codist Syntax Highlight** window.
+After that file being placed into the folder, restart Visual Studio, you will see them listed in the **Customize Codist Syntax Highlight** window.
 
-![image](https://github.com/user-attachments/assets/fad0cd40-ac20-4bda-8e22-9de5961a57ce)
+<img width="406" alt="image" src="https://github.com/user-attachments/assets/d6febc3d-8427-4152-adf9-af7bac6c3a83">
 
 
 ## Codist.ct.json
@@ -85,3 +91,37 @@ Be careful about character escaping in JSON file. You need to **double the `\` (
 The highlighter checks the patterns line by line. Thus multi-line expression is not supported. All Regular Expressions are evaluated to each single line in the code. The end of line characters are stripped. Use `$` to denote the end of a line.
 
 ---
+
+## Highlight contents in the Output windowpane
+
+To highlight contents generated from the Debug, Build, etc. source, put a file named `Codist.ct.json` into the folder of `Codist` (the same folder for `ClassificationTypes.json`). And use "`<output>`" for the file pattern.
+
+Rules defined in that file will be applied to the Output window.
+
+An example for the configuration is listed below:
+
+````json
+[
+	{
+		"file": "<output>",
+		"items": [
+			{ "match": "([=\\-]{5,})", "tag": "Large", "groupTags": ["Quotation"], "tagLine": "true" },
+			{ "match": "\\b(?:[Ee]rror|[Ss]tack [Tt]race)\\b|[Ee]xception\\b|(?:\\b[1-9]|\\b\\d+\\d) [Ff]ailed\\b|-- FAILED\\b", "tag": "Error", "tagLine": "true" },
+			{ "match": "\\b[Ww]arning\\b", "tag": "Warning", "tagLine": "true" },
+			{ "match": "Build: \\d+ succeeded, 0 failed, \\d+ up-to-date, \\d+ skipped", "tag": "Information", "tagLine": "true" },
+			{ "match": "\\b\\w[\\w _\\.]* -> (.+)", "tag": "Information", "groupTags": [ "Underline" ] },
+			{ "match": "\\b([A-Z]{1,7}\\d{3,4})(?=:)", "tag": "Bold", "groupTags": ["Underline"] }
+		]
+	}
+]
+````
+
+The first rule matches at least five `=` or `-` characters, usually as the build title.
+The second and the third rule matches error and warning information from the Build or Debug window.
+The fourth matches build succeeded information.
+The fifth matches C++ and C# project build target files.
+The sixth matches compiler warnings or errors, such as `CS0459`, `C0120`, etc.
+
+Here's an example of the build output.
+
+<img width="734" alt="image" src="https://github.com/user-attachments/assets/08e4172c-cca6-4899-90d4-934d5f7e7c10">
