@@ -46,23 +46,20 @@ After that file being placed into the folder, restart Visual Studio, you will se
 <img width="406" alt="image" src="https://github.com/user-attachments/assets/d6febc3d-8427-4152-adf9-af7bac6c3a83">
 
 
-## Codist.ct.json
+## Codist.ct.yaml
 
-`Codist.ct.json` an optional configuration file, which allows you to use regular expressions or simple strings to highlight your code.
-To make it work, place a `Codist.ct.json` file into the folder where your code files reside.
+`Codist.ct.yaml` an optional configuration file, which allows you to use regular expressions or simple strings to highlight your code.
+To make it work, place a `Codist.ct.yaml` file into the folder where your code files reside.
 
-The following is a sample of `Codist.ct.json`.
+The following is a sample of `Codist.ct.yaml`.
 
-````json
-[
-	{
-		"file": "\\.md$",
-		"items": [
-			{ "match": "\\[(.+?)\\]", "tag": "Bold" },
-			{ "match": "#([^#]+?)#", "groupTags": [ "Underline" ] }
-		]
-	}
-]
+````yaml
+- file: '\.md$'
+  items:
+    - match: '\[(.+?)\]'
+      tag: url
+    - match: '`([^`]+?)`'
+      groupTags: ["Underline"]
 ````
 
 The `file` field defines a Regular Expression which matches code file names. For instance, the above sample matches file names that end with `.md`.
@@ -79,14 +76,14 @@ The `file` expression is case-insensitive. If there is no `file` field in a rule
 
 By default, the `match` expression is case-sensitive. To make it case-insensitive, add a `"ignoreCase": true` field to the corresponding item.
 
-If the `Codist.ct.json` file is already in place, saving the file will apply the changes to opened documents. You need to make some modifications to the document or scroll the code window to refresh the changes.
+If the `Codist.ct.yaml` file is already in place, saving the file will apply the changes to opened documents. You need to make some modifications to the document or scroll the code window to refresh the changes.
 
-If the `Codist.ct.json` file was not in place when you open a code file, the custom syntax highlight will not be initialized for that code file, you need to reopen the code file after saving the `Codist.ct.json` file.
+If the `Codist.ct.yaml` file was not in place when you open a code file, the custom syntax highlight will not be initialized for that code file, you need to reopen the code file after saving the `Codist.ct.yaml` file.
 
 ---
 
 **NOTE**:
-Be careful about character escaping in JSON file. You need to **double the `\` (that is `\\`), to get a single `\`** in the Regular Expression. If you forget this, the configuration file will not be loaded.
+Be careful about character escaping in YAML file. You may need to quote the the Regular Expression with single quote marks. If you forget this, the configuration file will not be loaded and an message box will pop up warning the failure of loading the configuration file.
 
 The highlighter checks the patterns line by line. Thus multi-line expression is not supported. All Regular Expressions are evaluated to each single line in the code. The end of line characters are stripped. Use `$` to denote the end of a line.
 
@@ -94,26 +91,38 @@ The highlighter checks the patterns line by line. Thus multi-line expression is 
 
 ## Highlight contents in the Output windowpane
 
-To highlight contents generated from the Debug, Build, etc. source, put a file named `Codist.ct.json` into the folder of `Codist` (the same folder for `ClassificationTypes.json`). And use "`<output>`" for the file pattern.
+To highlight contents generated from the Debug, Build, etc. source, put a file named `Codist.ct.yaml` into the folder of `Codist` (the same folder for `ClassificationTypes.json`). And use "`<output>`" for the file pattern.
 
 Rules defined in that file will be applied to the Output window.
 
 An example for the configuration is listed below:
 
-````json
-[
-	{
-		"file": "<output>",
-		"items": [
-			{ "match": "([=\\-]{5,})", "tag": "Large", "groupTags": ["Quotation"], "tagLine": "true" },
-			{ "match": "\\b(?:[Ee]rror|[Ss]tack [Tt]race)\\b|[Ee]xception\\b|(?:\\b[1-9]|\\b\\d+\\d) [Ff]ailed\\b|-- FAILED\\b", "tag": "Error", "tagLine": "true" },
-			{ "match": "\\b[Ww]arning\\b", "tag": "Warning", "tagLine": "true" },
-			{ "match": "Build: \\d+ succeeded, 0 failed, \\d+ up-to-date, \\d+ skipped", "tag": "Information", "tagLine": "true" },
-			{ "match": "\\b\\w[\\w _\\.]* -> (.+)", "tag": "Information", "groupTags": [ "Underline" ] },
-			{ "match": "\\b([A-Z]{1,7}\\d{3,4})(?=:)", "tag": "Bold", "groupTags": ["Underline"] }
-		]
-	}
-]
+````yaml
+- file: "<output>"
+  items:
+    - match: ([=\-]{5,})
+      tag: "Large"
+      groupTags: ["Quotation"]
+      tagLine: true
+    - match: \b(?:[Ee]rror|[Ss]tack [Tt]race|Errno)\b|[Ee]xception\b|(?:\b[1-9]|\b\d+\d) [Ff]ailed\b|-- FAILED\b|^Failed\b
+      tag: "Error"
+      tagLine: true
+    - match: \b(?:[Ww]arning|may not work)\b
+      tag: "Warning"
+      tagLine: true
+    - match: 'Build: \d+ succeeded, 0 failed, \d+ up-to-date, \d+ skipped'
+      tag: "Information"
+      tagLine: true
+    - match: \b\w[\w _\.]* -> ([A-Za-z]:\\.+)
+      tag: "Information"
+      groupTags: ["Underline"]
+    - match: \b([A-Z]{1,7}\d{3,4})(?=:)
+      tag: "Bold"
+      groupTags: ["Underline"]
+- file: "AssemblyInfo"
+  items:
+    - match: \bassembly\b
+      tag: "Information"
 ````
 
 The first rule matches at least five `=` or `-` characters, usually as the build title.
@@ -125,3 +134,9 @@ The sixth matches compiler warnings or errors, such as `CS0459`, `C0120`, etc.
 Here's an example of the build output.
 
 <img width="734" alt="image" src="https://github.com/user-attachments/assets/08e4172c-cca6-4899-90d4-934d5f7e7c10">
+
+## Global highlight customization
+
+From version 8.2 on, you can add rules to the `Codist.ct.yaml` into the folder of `Codist`, which will be applied to all matching files despite of their locations.
+
+For instance, the above example has a global rule matching files named "AssemblyInfo" and highlight all "assembly" occurrences within it with the "Underline" style.
