@@ -139,4 +139,4 @@ Here's an example of the build output.
 
 From version 8.2 on, you can add rules to the `Codist.ct.yaml` into the folder of `Codist`, which will be applied to all matching files despite of their locations.
 
-For instance, the above example has a global rule matching files named "AssemblyInfo" and highlight all "assembly" occurrences within it with the "Underline" style.
+For instance, the above example has a global rule matching files named "AssemblyInfo" and highlight all "assembly" occurrences with the "Underline" style.
